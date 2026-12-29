@@ -1,12 +1,11 @@
 name: Pre-commit
 
 on: push
-
 jobs:
   run:
     runs-on: ${{ matrix.os }}
     strategy:
-      fail-fast: true
+      fail-fast: True
       matrix:
         os: [ubuntu-latest]
     env:
