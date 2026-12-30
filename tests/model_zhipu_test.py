@@ -22,7 +22,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     def test_init_default_params(self) -> None:
         """Test initialization with default parameters."""
-        with patch("zai.ZhipuAiClient") as mock_client:
+        with patch("zhipuai.ZhipuAI") as mock_client:
             model = ZhipuChatModel(model_name="glm-4", api_key="test_key")
             self.assertEqual(model.model_name, "glm-4")
             self.assertTrue(model.stream)
@@ -35,7 +35,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
     def test_init_with_custom_params(self) -> None:
         """Test initialization with custom parameters."""
         generate_kwargs = {"temperature": 0.7, "max_tokens": 1000}
-        with patch("zai.ZhipuAiClient") as mock_client:
+        with patch("zhipuai.ZhipuAI") as mock_client:
             model = ZhipuChatModel(
                 model_name="glm-4-plus",
                 api_key="test_key",
@@ -55,7 +55,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_call_with_regular_model(self) -> None:
         """Test calling a regular model."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("zhipuai.ZhipuAI") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
@@ -87,7 +87,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_call_with_tools_integration(self) -> None:
         """Test full integration of tool calls."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("zhipuai.ZhipuAI") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
@@ -139,7 +139,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_call_with_structured_model_integration(self) -> None:
         """Test full integration of a structured model."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("zhipuai.ZhipuAI") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
@@ -169,7 +169,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_streaming_response_processing(self) -> None:
         """Test processing of streaming response."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("zhipuai.ZhipuAI") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
@@ -222,7 +222,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_non_streaming_response_processing(self) -> None:
         """Test processing of non-streaming response."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("zhipuai.ZhipuAI") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
@@ -249,7 +249,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_tool_call_response_processing(self) -> None:
         """Test processing of tool call response."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("zhipuai.ZhipuAI") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
@@ -292,7 +292,7 @@ class TestZhipuChatModel(IsolatedAsyncioTestCase):
 
     async def test_structured_output_response_processing(self) -> None:
         """Test processing of structured output response."""
-        with patch("zai.ZhipuAiClient") as mock_client_class:
+        with patch("zhipuai.ZhipuAI") as mock_client_class:
             mock_client = Mock()
             mock_client_class.return_value = mock_client
 
